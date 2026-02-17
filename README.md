@@ -65,10 +65,10 @@ O script de restauração identifica automaticamente o arquivo `.sql.gz` present
 
 **Listar todos os backups disponíveis no Cloudflare R2:**
 ```bash
-docker exec -it backup_manager sh -c 'rclone lsf r2:"$R2_BUCKET_NAME"'
+docker exec -it "$SERVER_NAME"_backup_manager sh -c 'rclone lsf r2:"$R2_BUCKET_NAME"'
 ```
 
 **Verificar logs do container de backup:**
 ```bash
-docker logs -f backup_manager
+docker logs -f "$SERVER_NAME"_backup_manager
 ```
