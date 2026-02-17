@@ -1,0 +1,5 @@
+.env
+backup/backups
+data
+restore_errors.log
+restore/*.sql.gz

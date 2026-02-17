@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    restart: always
+    env_file: .env
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT_DB}:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    networks:
+      - backend_net
+
+  backup_worker:
+    build: ./backup
+    container_name: backup_manager
+    restart: always
+    depends_on:
+      - db
+    env_file: .env
+    environment:
+      - PGPASSWORD=${POSTGRES_PASSWORD}
+      - PGHOST=db
+      - PGUSER=${POSTGRES_USER}
+      - PGDATABASE=${POSTGRES_DB}
+    volumes:
+      - ./backup/backups:/app/backups
+      - ./restore:/app/restore # Mapeamento essencial para o download.sh e restore.sh
+    networks:
+      - backend_net
+
+networks:
+  backend_net:
+    driver: bridge
