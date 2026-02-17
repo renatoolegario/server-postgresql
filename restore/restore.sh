@@ -22,7 +22,7 @@ fi
 : "${POSTGRES_DB:?POSTGRES_DB não definido no .env}"
 : "${POSTGRES_USER:?POSTGRES_USER não definido no .env}"
 
-POSTGRES_CONTAINER="${SERVER_NAME}_postgres"
+POSTGRES_CONTAINER="${SERVER_NAME}"
 
 # 4. Localiza o primeiro arquivo .sql.gz
 BACKUP_FILE="$(ls -1 "$RESTORE_DIR"/*.sql.gz 2>/dev/null | head -n 1 || true)"
