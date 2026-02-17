@@ -28,7 +28,10 @@ O backup ocorre automaticamente via Cron (conforme configurado no .env), mas voc
 
 **Realizar backup agora e enviar ao R2:**
 ```bash
-docker exec -it backup_manager /app/backup.sh
+set -a
+source .env
+set +a
+docker exec -it "$SERVER_NAME"_backup_manager /app/backup.sh
 ```
 
 ## 📥 Comando para Download de Backup
@@ -65,10 +68,16 @@ O script de restauração identifica automaticamente o arquivo `.sql.gz` present
 
 **Listar todos os backups disponíveis no Cloudflare R2:**
 ```bash
+set -a
+source .env
+set +a
 docker exec -it "$SERVER_NAME"_backup_manager sh -c 'rclone lsf r2:"$R2_BUCKET_NAME"'
 ```
 
 **Verificar logs do container de backup:**
 ```bash
+set -a
+source .env
+set +a
 docker logs -f "$SERVER_NAME"_backup_manager
 ```
