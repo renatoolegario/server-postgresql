@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:15-alpine
-    container_name: postgres_db
+    container_name: ${SERVER_NAME}
     restart: always
     env_file: .env
     environment:
@@ -17,7 +17,7 @@ services:
 
   backup_worker:
     build: ./backup
-    container_name: backup_manager
+    container_name: ${SERVER_NAME}_backup_manager
     restart: always
     depends_on:
       - db
